@@ -1,0 +1,616 @@
+/* ==================== RESET & BASE ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+/* ==================== DESKTOP LAYOUT (Default - Always Applied First) ==================== */
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+/* Sidebar - Desktop */
+.sidebar {
+  background: white;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-shrink: 0;
+  transition: width 0.2s ease;
+  position: relative;
+}
+
+.sidebar.closed {
+  width: 0 !important;
+  min-width: 0 !important;
+  border-right: none;
+}
+
+.sidebar-content {
+  padding: 16px;
+}
+
+/* Sidebar Resize Handle */
+.sidebar-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+  z-index: 10;
+}
+
+.sidebar-resize-handle:hover {
+  background: rgba(102, 126, 234, 0.3);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Top Bar */
+.top-bar {
+  height: 56px;
+  border-bottom: 1px solid #e0e0e0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+}
+
+.top-bar-title {
+  text-align: center;
+}
+
+.top-bar-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.completed-badge {
+  font-size: 10px;
+  color: #10b981;
+}
+
+/* Icon Buttons */
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.icon-btn:hover {
+  background: #f0f0f0;
+}
+
+/* Teleprompter Area */
+.teleprompter {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px;
+  background: #fafafa;
+}
+
+.teleprompter-content {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.6;
+  font-weight: 400;
+  color: #1a1a1a;
+}
+
+/* Sentence Block */
+.sentence-block {
+  margin-bottom: 20px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.sentence-block.active {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Word Highlighting */
+.word {
+  display: inline-block;
+  padding: 2px 2px;
+  border-radius: 4px;
+  transition: background-color 0.1s ease;
+}
+
+.word.highlight {
+  background-color: #e8e8e8;
+}
+
+.word.clickable {
+  cursor: pointer;
+}
+
+/* Controls Bar */
+.controls-bar {
+  min-height: 64px;
+  border-top: 1px solid #e0e0e0;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  border: 1px solid #e0e0e0;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.control-btn:hover {
+  background: #f0f0f0;
+}
+
+.control-btn.play {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  font-size: 18px;
+}
+
+.control-btn.play.playing {
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.control-btn.play:not(.playing) {
+  background: #667eea;
+  color: white;
+  border: none;
+}
+
+.reading-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #666;
+  background: #f5f5f5;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* Form Styles */
+.form-container {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  background: white;
+  flex-shrink: 0;
+}
+
+.form-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  height: 120px;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-primary {
+  padding: 8px 16px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-secondary {
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Card List */
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.card-item {
+  cursor: grab;
+  padding: 10px 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.card-item.dragging-over {
+  background: #e8e8e8;
+  border: 1px dashed #667eea;
+}
+
+.card-item.dragging {
+  opacity: 0.4;
+}
+
+.card-item.selected {
+  background: #f0f0f0;
+  font-weight: 600;
+}
+
+.card-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.drag-handle {
+  font-size: 12px;
+  color: #999;
+  margin-right: 8px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.card-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 4px;
+}
+
+.card-action-btn.edit {
+  color: #888;
+}
+
+.card-action-btn.delete {
+  color: #f44336;
+}
+
+/* Settings Panel */
+.settings-panel {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  width: 340px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.settings-section {
+  margin-bottom: 20px;
+}
+
+.settings-section h5 {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.settings-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.speed-control {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.speed-input {
+  width: 70px;
+  padding: 6px;
+  text-align: center;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+.speed-slider {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.shortcuts-list {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.features-list {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Onboarding Modal */
+.onboarding-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+.onboarding-modal {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.onboarding-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.onboarding-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.onboarding-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.onboarding-header p {
+  margin: 4px 0 0;
+  color: #666;
+}
+
+.onboarding-section {
+  margin-bottom: 24px;
+}
+
+.onboarding-section h3 {
+  font-size: 16px;
+  margin: 0 0 12px 0;
+}
+
+.onboarding-list {
+  margin: 0;
+  padding-left: 20px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.onboarding-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.onboarding-btn {
+  width: 100%;
+  padding: 12px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Login Screen */
+.login-screen {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.login-card h1 {
+  margin: 0 0 8px 0;
+}
+
+.login-card p {
+  margin: 0 0 32px 0;
+  color: #666;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login-google-btn {
+  width: 100%;
+  padding: 12px;
+  background: #4285f4;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* ==================== MOBILE STYLES (ONLY ACTIVE BELOW 768px) ==================== */
+@media (max-width: 768px) {
+  /* Mobile Drawer */
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    background: white;
+    z-index: 1001;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+  }
+
+  .mobile-drawer.open {
+    left: 0;
+  }
+
+  .drawer-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+
+  /* Larger touch targets on mobile only */
+  .control-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 22px;
+  }
+
+  .control-btn.play {
+    width: 56px;
+    height: 56px;
+    border-radius: 28px;
+  }
+
+  .card-action-btn {
+    padding: 8px;
+    font-size: 16px;
+  }
+
+  /* Teleprompter padding on mobile */
+  .teleprompter {
+    padding: 16px;
+  }
+
+  /* Controls bar on mobile */
+  .controls-bar {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  /* Settings panel on mobile */
+  .settings-panel {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    border-radius: 16px 16px 0 0;
+    max-height: 60vh;
+  }
+
+  /* Onboarding modal on mobile */
+  .onboarding-modal {
+    padding: 24px;
+    max-height: 90vh;
+  }
+}
